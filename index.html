@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <script src="./static/app.js"></script>
+    <style>
+        :root{--pico-font-size:85%;}
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="grid">
+            <article>
+                <h3>Product Create</h3>
+                <form id="createProductForm">
+                    <fieldset role="group">
+                        <input id="createProductName"  type="text"   placeholder="Product Name"  autocomplete="off">
+                        <input id="createProductPrice" type="number" placeholder="Product Price" min="0" step="0.01">
+                        <input id="createProductStock" type="number" placeholder="Product Stock" min="0">
+                        <button type="submit">Create</button>
+                    </fieldset>
+                    <small id="createProductError"></small>
+                </form>
+            </article>
+
+            <article>
+                <h3>Order Create</h3>
+                <form id="createOrderForm">
+                    <fieldset role="group">
+                        <input id="orderId"       type="number" placeholder="Product ID"     min="0">
+                        <input id="orderQuantity" type="number" placeholder="Order Quantity" min="0">
+                        <button type="submit">Create</button>
+                    </fieldset>
+                    <small id="orderError"></small>
+                </form>
+            </article>
+        </div>
+
+        <div class="grid">
+            <article>
+                <h3>Product Update</h3>
+                <form id="updateProductForm">
+                    <fieldset  role="group">
+                        <input id="updateProductId"    type="number" placeholder="Product ID" min="0">
+                        <input id="updateProductName"  type="text"   placeholder="Product Name"  autocomplete="off">
+                        <input id="updateProductPrice" type="number" placeholder="Product Price" min="0" step="0.01">
+                        <input id="updateProductStock" type="number" placeholder="Product Stock" min="0">
+                        <button type="submit">Update</button>
+                    </fieldset>
+                    <small id="updateProductError"></small>
+                </form>
+            </article>
+            
+            <article>
+                <h3>Product Delete</h3>
+                <form id="deleteProductForm">
+                    <fieldset  role="group">
+                        <input id="deleteProductId" type="number" placeholder="Product ID" min="0">
+                        <button type="submit">Delete</button>
+                    </fieldset>
+                    <small id="deleteProductError"></small>
+                </form>
+            </article>
+        </div>
+        
+        <div class="grid">
+            <article id="productList"></article>
+            <article id="orderList"></article>
+        </div>
+    </main>
+    <script>
+        loadProducts();
+        document.getElementById("createProductForm").addEventListener("submit", createProduct);
+        document.getElementById("updateProductForm").addEventListener("submit", updateProduct);
+        document.getElementById("deleteProductForm").addEventListener("submit", deleteProduct);
+
+        loadOrders();
+        document.getElementById("createOrderForm").addEventListener("submit", createOrder);
+    </script>
+</body>
+</html>
